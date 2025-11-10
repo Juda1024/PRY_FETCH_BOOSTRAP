@@ -1,11 +1,258 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pagina dinamica</title>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="TemplateMo">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900" rel="stylesheet">
+
+    <title>Education Meeting HTML5 Template</title>
+
+    <!-- Bootstrap core CSS -->
+    <link href="./public/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+
+    <!-- Additional CSS Files -->
+    <link rel="stylesheet" href="./public/template/assets/css/fontawesome.css">
+    <link rel="stylesheet" href="./public/template/assets/css/templatemo-edu-meeting.css">
+    <link rel="stylesheet" href="./public/template/assets/css/owl.css">
+    <link rel="stylesheet" href="./public/template/assets/css/lightbox.css">
+
 </head>
+
 <body>
-    
+
+    <!-- ***** Header Area Start ***** -->
+    <header class="header-area header-sticky">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <nav class="main-nav">
+                        <!-- ***** Logo Start ***** -->
+                        <a href="index.html" class="logo">
+                            Edu Meeting
+                        </a>
+                        <!-- ***** Logo End ***** -->
+                        <!-- ***** Menu Start ***** -->
+                        <ul class="nav">
+                            <li><a href="views/home.html" class="active" onclick="loadPage(event, this.href)">Home</a>
+                            </li>
+
+                            <li><a href="views/meetings.html" onclick="loadPage(event, this.href)">Meetings</a></li>
+
+                            <li><a href="views/apply.html" onclick="loadPage(event, this.href)">Apply Now</a></li>
+
+                            <li class="has-sub">
+                                <a href="javascript:void(0)">Pages</a>
+                                <ul class="sub-menu">
+                                    <li><a href="views/meeting-details.html"
+                                            onclick="loadPage(event, this.href)">Meeting Details</a></li>
+                                </ul>
+                            </li>
+
+                            <li><a href="views/courses.html" onclick="loadPage(event, this.href)">Courses</a></li>
+                            <li><a href="views/contact.html" onclick="loadPage(event, this.href)">Contact Us</a></li>
+                        </ul>
+                        <a class='menu-trigger'>
+                            <span>Menu</span>
+                        </a>
+                        <!-- ***** Menu End ***** -->
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- ***** Header Area End ***** -->
+
+
+    <main id="main-content">
+
+    </main>
+
+    <footer>
+        <div class="footer">
+            <p>Copyright © 2022 Edu Meeting Co., Ltd. All Rights Reserved.
+                <br>
+                Design: <a href="https://templatemo.com" target="_parent" title="free css templates">TemplateMo</a>
+                <br>
+                Distibuted By: <a href="https://themewagon.com" target="_blank"
+                    title="Build Better UI, Faster">ThemeWagon</a>
+            </p>
+        </div>
+    </footer>
+
+
+    <!-- Scripts -->
+    <!-- Bootstrap core JavaScript -->
+    <script src="./public/template/vendor/jquery/jquery.min.js"></script>
+    <script src="./public/template/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
+
+    <script src="./public/template/assets/js/isotope.min.js"></script>
+    <script src="./public/template/assets/js/owl-carousel.js"></script>
+    <script src="./public/template/assets/js/lightbox.js"></script>
+    <script src="./public/template/assets/js/tabs.js"></script>
+    <script src="./public/template/assets/js/video.js"></script>
+    <script src="./public/template/assets/js/slick-slider.js"></script>
+
+    <script>
+        /**
+         * ESTA FUNCIÓN "REVIVE" LOS SCRIPTS DEL TEMPLATE
+         */
+        function initTemplateScripts() {
+
+            // FIX 1: Carruseles (Home y Cursos)
+            if ($('.owl-service-item').length) {
+                $('.owl-service-item').owlCarousel({
+                    items: 4, loop: true, dots: true, nav: true, autoplay: true, margin: 30,
+                    responsive: { 0: { items: 1 }, 600: { items: 2 }, 1000: { items: 4 } }
+                });
+            }
+            if ($('.owl-courses-item').length) {
+                $('.owl-courses-item').owlCarousel({
+                    items: 4, loop: true, dots: true, nav: true, autoplay: true, margin: 30,
+                    responsive: { 0: { items: 1 }, 600: { items: 2 }, 1000: { items: 4 } }
+                });
+            }
+
+            // FIX 2: Filtros (Meetings)
+            // ¡¡ESTE ES EL ARREGLO NUEVO!!
+            // Usamos un retraso para que Isotope se ejecute DESPUÉS de que las imágenes carguen.
+            if ($('.grid').length) {
+                setTimeout(function () {
+                    var $grid = $(".grid").isotope({
+                        itemSelector: ".all",
+                        percentPosition: true,
+                        masonry: {
+                            columnWidth: ".all"
+                        }
+                    });
+
+                    // Conectamos los filtros
+                    $('.filters ul li').off('click').on('click', function () {
+                        $('.filters ul li').removeClass('active');
+                        $(this).addClass('active');
+                        var data = $(this).attr('data-filter');
+                        $grid.isotope({ filter: data });
+                    });
+                }, 250); // Damos 250ms de tiempo
+            }
+
+            // FIX 3: Acordeón (Apply Now)
+            if ($('.accordions').length) {
+                const accordions = document.getElementsByClassName("accordions");
+                for (let i = 0; i < accordions.length; i++) {
+                    (function (el) {
+                        let is_first_expanded = false;
+                        if (el.classList.contains("is-first-expanded")) is_first_expanded = true;
+                        let is_toggle = false;
+                        if (el.classList.contains("is-toggle")) is_toggle = true;
+                        const sections = el.getElementsByClassName("accordion");
+                        const all_toggles = el.getElementsByClassName("accordion-head");
+                        const all_contents = el.getElementsByClassName("accordion-body");
+                        $(all_toggles).off('click');
+                        for (let i = 0; i < sections.length; i++) {
+                            const toggle = all_toggles[i];
+                            const content = all_contents[i];
+                            toggle.classList.remove("is-open");
+                            content.style.height = 0;
+                            toggle.addEventListener("click", function (e) {
+                                if (!is_toggle) {
+                                    for (let a = 0; a < all_contents.length; a++) {
+                                        all_toggles[a].classList.remove("is-open");
+                                        all_contents[a].style.height = 0;
+                                    }
+                                    toggle.classList.add("is-open");
+                                    content.style.height = Math.floor(content.children[0].offsetHeight) + "px";
+                                } else {
+                                    if (toggle.classList.contains("is-open")) {
+                                        toggle.classList.remove("is-open");
+                                        content.style.height = 0;
+                                    } else {
+                                        toggle.classList.add("is-open");
+                                        content.style.height = Math.floor(content.children[0].offsetHeight) + "px";
+                                    }
+                                }
+                            });
+                            if (i === 0 && is_first_expanded) {
+                                toggle.classList.add("is-open");
+                                content.style.height = Math.floor(content.children[0].offsetHeight) + "px";
+                            }
+                        }
+                    })(accordions[i]);
+                }
+            }
+
+            // FIX 4: Header "pegajoso"
+            $(window).off('scroll.header').on('scroll.header', function () {
+                var scroll = $(window).scrollTop();
+                var box = $('.header-text').height();
+                var header = $('header').height();
+                if (!box) { box = 100; }
+                if (scroll >= box - header) {
+                    $("header").addClass("background-header");
+                } else {
+                    $("header").removeClass("background-header");
+                }
+            }).trigger('scroll.header');
+        }
+
+
+        /**
+         * TU FUNCIÓN "loadPage"
+         */
+        function loadPage(event, url) {
+
+            if (event && event.preventDefault) {
+                event.preventDefault();
+            }
+
+            const main = document.getElementById('main-content');
+            if (!main) {
+                console.error("ERROR: No se encontró el id 'main-content'");
+                return;
+            }
+
+            const navLinks = document.querySelectorAll('ul.nav > li > a');
+            navLinks.forEach(link => { link.classList.remove('active'); });
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.add('active');
+            } else {
+                const homeLink = document.querySelector('ul.nav a[href*="home.html"]');
+                if (homeLink) homeLink.classList.add('active');
+            }
+
+            main.innerHTML = '<p style="text-align: center; padding: 100px; color: white;">Cargando...</p>';
+
+            fetch(url)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok ' + response.statusText);
+                    }
+                    return response.text();
+                })
+                .then(html => {
+                    main.innerHTML = html;
+                    initTemplateScripts();
+                    window.scrollTo(0, 0);
+                })
+                .catch(error => {
+                    console.error('Hubo un problema con la operación fetch:', error);
+                    main.innerHTML = '<p style="text-align: center; padding: 100px; color: red;">Error al cargar la página: ' + error.message + '</p>';
+                });
+        }
+
+        // Carga Inicial
+        document.addEventListener('DOMContentLoaded', () => {
+            loadPage(null, 'views/home.html');
+        });
+    </script>
+
 </body>
+
+</body>
+
 </html>
