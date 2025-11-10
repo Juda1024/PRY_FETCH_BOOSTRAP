@@ -1,96 +1,73 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
-
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
+    <meta name="description" content="Plataforma de cursos online y seminarios.">
     <meta name="author" content="TemplateMo">
     <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900" rel="stylesheet">
 
-    <title>Education Meeting HTML5 Template</title>
+    <title>JD Meeting - Cursos y Seminarios</title>
 
-    <!-- Bootstrap core CSS -->
     <link href="./public/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
 
-
-    <!-- Additional CSS Files -->
     <link rel="stylesheet" href="./public/template/assets/css/fontawesome.css">
     <link rel="stylesheet" href="./public/template/assets/css/templatemo-edu-meeting.css">
     <link rel="stylesheet" href="./public/template/assets/css/owl.css">
     <link rel="stylesheet" href="./public/template/assets/css/lightbox.css">
-
 </head>
 
 <body>
 
-    <!-- ***** Header Area Start ***** -->
+
     <header class="header-area header-sticky">
         <div class="container">
             <div class="row">
                 <div class="col-12">
                     <nav class="main-nav">
-                        <!-- ***** Logo Start ***** -->
                         <a href="index.html" class="logo">
-                            Edu Meeting
+                            JD Meeting
                         </a>
-                        <!-- ***** Logo End ***** -->
-                        <!-- ***** Menu Start ***** -->
                         <ul class="nav">
-                            <li><a href="views/home.html" class="active" onclick="loadPage(event, this.href)">Home</a>
-                            </li>
-
-                            <li><a href="views/meetings.html" onclick="loadPage(event, this.href)">Meetings</a></li>
-
-                            <li><a href="views/apply.html" onclick="loadPage(event, this.href)">Apply Now</a></li>
-
+                            <li><a href="views/home.html" class="active" onclick="loadPage(event, this.href)">Inicio</a></li>
+                            <li><a href="views/meetings.html" onclick="loadPage(event, this.href)">Seminarios</a></li>
+                            <li><a href="views/apply.html" onclick="loadPage(event, this.href)">Inscríbete</a></li>
                             <li class="has-sub">
-                                <a href="javascript:void(0)">Pages</a>
+                                <a href="javascript:void(0)">Páginas</a>
                                 <ul class="sub-menu">
-                                    <li><a href="views/meeting-details.html"
-                                            onclick="loadPage(event, this.href)">Meeting Details</a></li>
+                                    <li><a href="views/meeting-details.html" onclick="loadPage(event, this.href)">Detalles</a></li>
                                 </ul>
                             </li>
-
-                            <li><a href="views/courses.html" onclick="loadPage(event, this.href)">Courses</a></li>
-                            <li><a href="views/contact.html" onclick="loadPage(event, this.href)">Contact Us</a></li>
+                            <li><a href="views/courses.html" onclick="loadPage(event, this.href)">Cursos</a></li>
+                            <li><a href="views/contact.html" onclick="loadPage(event, this.href)">Contacto</a></li>
                         </ul>
                         <a class='menu-trigger'>
-                            <span>Menu</span>
+                            <span>Menú</span>
                         </a>
-                        <!-- ***** Menu End ***** -->
-                    </nav>
+                        </nav>
                 </div>
             </div>
         </div>
     </header>
-    <!-- ***** Header Area End ***** -->
-
-
     <main id="main-content">
-
-    </main>
+        </main>
 
     <footer>
         <div class="footer">
-            <p>Copyright © 2022 Edu Meeting Co., Ltd. All Rights Reserved.
+            <p>Copyright © 2025 JD Meeting Co., Ltd. Todos los Derechos Reservados.
                 <br>
-                Design: <a href="https://templatemo.com" target="_parent" title="free css templates">TemplateMo</a>
+                Diseño: <a href="https://templatemo.com" target="_parent" title="free css templates">TemplateMo</a>
                 <br>
-                Distibuted By: <a href="https://themewagon.com" target="_blank"
+                Distribuido por: <a href="https://themewagon.com" target="_blank"
                     title="Build Better UI, Faster">ThemeWagon</a>
             </p>
         </div>
     </footer>
 
-
-    <!-- Scripts -->
-    <!-- Bootstrap core JavaScript -->
     <script src="./public/template/vendor/jquery/jquery.min.js"></script>
     <script src="./public/template/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
-
     <script src="./public/template/assets/js/isotope.min.js"></script>
     <script src="./public/template/assets/js/owl-carousel.js"></script>
     <script src="./public/template/assets/js/lightbox.js"></script>
@@ -100,11 +77,11 @@
 
     <script>
         /**
-         * ESTA FUNCIÓN "REVIVE" LOS SCRIPTS DEL TEMPLATE
+         * ESTA FUNCIÓN VINO CON EL TEMPLATE PARA CARGAR BIEN LOS SCRIPTS DEL TEMPLATE
          */
         function initTemplateScripts() {
 
-            // FIX 1: Carruseles (Home y Cursos)
+            // 1: Carruseles (Home y Cursos)
             if ($('.owl-service-item').length) {
                 $('.owl-service-item').owlCarousel({
                     items: 4, loop: true, dots: true, nav: true, autoplay: true, margin: 30,
@@ -118,9 +95,7 @@
                 });
             }
 
-            // FIX 2: Filtros (Meetings)
-            // ¡¡ESTE ES EL ARREGLO NUEVO!!
-            // Usamos un retraso para que Isotope se ejecute DESPUÉS de que las imágenes carguen.
+            // 2: Filtros (Meetings)
             if ($('.grid').length) {
                 setTimeout(function () {
                     var $grid = $(".grid").isotope({
@@ -131,17 +106,17 @@
                         }
                     });
 
-                    // Conectamos los filtros
+                    // Conecta los filtros
                     $('.filters ul li').off('click').on('click', function () {
                         $('.filters ul li').removeClass('active');
                         $(this).addClass('active');
                         var data = $(this).attr('data-filter');
                         $grid.isotope({ filter: data });
                     });
-                }, 250); // Damos 250ms de tiempo
+                }, 250); // DELAY PARA QUE CARGUE BIEN LAS IMÁGENES
             }
 
-            // FIX 3: Acordeón (Apply Now)
+            //  3: Acordeón (Apply Now)
             if ($('.accordions').length) {
                 const accordions = document.getElementsByClassName("accordions");
                 for (let i = 0; i < accordions.length; i++) {
@@ -186,7 +161,7 @@
                 }
             }
 
-            // FIX 4: Header "pegajoso"
+            // 4: Header pegajoso
             $(window).off('scroll.header').on('scroll.header', function () {
                 var scroll = $(window).scrollTop();
                 var box = $('.header-text').height();
@@ -202,7 +177,7 @@
 
 
         /**
-         * TU FUNCIÓN "loadPage"
+         *FUNCIÓN "loadPage"
          */
         function loadPage(event, url) {
 
@@ -251,8 +226,5 @@
         });
     </script>
 
-</body>
-
-</body>
-
+    </body>
 </html>
